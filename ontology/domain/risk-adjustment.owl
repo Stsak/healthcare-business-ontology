@@ -1,0 +1,138 @@
+<?xml version="1.0"?>
+<rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+         xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+         xmlns:owl="http://www.w3.org/2002/07/owl#"
+         xmlns:hboo="http://purl.org/hboo/ontology/"
+         xml:base="http://purl.org/hboo/ontology/domain/risk-adjustment">
+
+    <owl:Ontology rdf:about="http://purl.org/hboo/ontology/domain/risk-adjustment">
+        <owl:versionIRI rdf:resource="http://purl.org/hboo/ontology/domain/risk-adjustment/1.0.0"/>
+        <owl:imports rdf:resource="http://purl.org/hboo/ontology/core"/>
+        <rdfs:label>Healthcare Business Operations Ontology - Risk Adjustment</rdfs:label>
+    </owl:Ontology>
+
+    <!-- Risk Adjustment Classes -->
+    <owl:Class rdf:about="hboo:RiskAdjustmentCampaign">
+        <rdfs:label>risk adjustment campaign</rdfs:label>
+        <rdfs:subClassOf rdf:resource="hboo:Campaign"/>
+    </owl:Class>
+
+    <owl:Class rdf:about="hboo:HCC">
+        <rdfs:label>Hierarchical Condition Category</rdfs:label>
+        <rdfs:subClassOf rdf:resource="hboo:Continuant"/>
+        <rdfs:comment>A condition category used in Medicare risk adjustment</rdfs:comment>
+    </owl:Class>
+
+    <owl:Class rdf:about="hboo:RAFScore">
+        <rdfs:label>RAF score</rdfs:label>
+        <rdfs:subClassOf rdf:resource="hboo:Outcome"/>
+        <rdfs:comment>Risk Adjustment Factor score</rdfs:comment>
+    </owl:Class>
+
+    <owl:Class rdf:about="hboo:SuspectingTask">
+        <rdfs:label>suspecting task</rdfs:label>
+        <rdfs:subClassOf rdf:resource="hboo:Task"/>
+        <rdfs:comment>Task to identify undocumented HCCs from clinical data</rdfs:comment>
+    </owl:Class>
+
+    <owl:Class rdf:about="hboo:DocumentationTask">
+        <rdfs:label>documentation task</rdfs:label>
+        <rdfs:subClassOf rdf:resource="hboo:Task"/>
+        <rdfs:comment>Task to ensure HCC is properly documented in encounter</rdfs:comment>
+    </owl:Class>
+
+    <owl:Class rdf:about="hboo:Encounter">
+        <rdfs:label>encounter</rdfs:label>
+        <rdfs:subClassOf rdf:resource="hboo:Process"/>
+    </owl:Class>
+
+    <!-- HCC Examples -->
+    <owl:NamedIndividual rdf:about="hboo:HCC18">
+        <rdf:type rdf:resource="hboo:HCC"/>
+        <rdfs:label>Diabetes with Chronic Complications</rdfs:label>
+        <hboo:hccCode>HCC18</hboo:hccCode>
+        <hboo:rafWeight>0.302</hboo:rafWeight>
+        <hboo:icd10Range>E10.21-E10.29, E11.21-E11.29</hboo:icd10Range>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="hboo:HCC19">
+        <rdf:type rdf:resource="hboo:HCC"/>
+        <rdfs:label>Diabetes without Complications</rdfs:label>
+        <hboo:hccCode>HCC19</hboo:hccCode>
+        <hboo:rafWeight>0.104</hboo:rafWeight>
+        <hboo:icd10Range>E10.9, E11.9</hboo:icd10Range>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="hboo:HCC85">
+        <rdf:type rdf:resource="hboo:HCC"/>
+        <rdfs:label>Congestive Heart Failure</rdfs:label>
+        <hboo:hccCode>HCC85</hboo:hccCode>
+        <hboo:rafWeight>0.331</hboo:rafWeight>
+        <hboo:icd10Range>I50.1-I50.9</hboo:icd10Range>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="hboo:HCC111">
+        <rdf:type rdf:resource="hboo:HCC"/>
+        <rdfs:label>Chronic Obstructive Pulmonary Disease</rdfs:label>
+        <hboo:hccCode>HCC111</hboo:hccCode>
+        <hboo:rafWeight>0.328</hboo:rafWeight>
+        <hboo:icd10Range>J44.0-J44.9</hboo:icd10Range>
+    </owl:NamedIndividual>
+
+    <!-- Data Properties -->
+    <owl:DatatypeProperty rdf:about="hboo:hccCode">
+        <rdfs:label>HCC code</rdfs:label>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+
+    <owl:DatatypeProperty rdf:about="hboo:rafWeight">
+        <rdfs:label>RAF weight</rdfs:label>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#float"/>
+    </owl:DatatypeProperty>
+
+    <owl:DatatypeProperty rdf:about="hboo:icd10Range">
+        <rdfs:label>ICD-10 range</rdfs:label>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+
+    <owl:DatatypeProperty rdf:about="hboo:currentRAF">
+        <rdfs:label>current RAF</rdfs:label>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#float"/>
+    </owl:DatatypeProperty>
+
+    <owl:DatatypeProperty rdf:about="hboo:projectedRAF">
+        <rdfs:label>projected RAF</rdfs:label>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#float"/>
+    </owl:DatatypeProperty>
+
+    <owl:DatatypeProperty rdf:about="hboo:captureWindow">
+        <rdfs:label>capture window</rdfs:label>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+
+    <!-- Object Properties -->
+    <owl:ObjectProperty rdf:about="hboo:hasHCC">
+        <rdfs:label>has HCC</rdfs:label>
+        <rdfs:domain rdf:resource="hboo:Patient"/>
+        <rdfs:range rdf:resource="hboo:HCC"/>
+    </owl:ObjectProperty>
+
+    <owl:ObjectProperty rdf:about="hboo:hasSuspectedHCC">
+        <rdfs:label>has suspected HCC</rdfs:label>
+        <rdfs:domain rdf:resource="hboo:Patient"/>
+        <rdfs:range rdf:resource="hboo:HCC"/>
+    </owl:ObjectProperty>
+
+    <owl:ObjectProperty rdf:about="hboo:hasDocumentedHCC">
+        <rdfs:label>has documented HCC</rdfs:label>
+        <rdfs:domain rdf:resource="hboo:Patient"/>
+        <rdfs:range rdf:resource="hboo:HCC"/>
+    </owl:ObjectProperty>
+
+    <owl:ObjectProperty rdf:about="hboo:fromEncounter">
+        <rdfs:label>from encounter</rdfs:label>
+        <rdfs:domain rdf:resource="hboo:HCC"/>
+        <rdfs:range rdf:resource="hboo:Encounter"/>
+    </owl:ObjectProperty>
+
+</rdf:RDF>

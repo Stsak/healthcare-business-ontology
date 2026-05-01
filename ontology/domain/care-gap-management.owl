@@ -1,0 +1,221 @@
+<?xml version="1.0"?>
+<rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+         xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+         xmlns:owl="http://www.w3.org/2002/07/owl#"
+         xmlns:hboo="http://purl.org/hboo/ontology/"
+         xml:base="http://purl.org/hboo/ontology/domain/care-gap-management">
+
+    <owl:Ontology rdf:about="http://purl.org/hboo/ontology/domain/care-gap-management">
+        <owl:versionIRI rdf:resource="http://purl.org/hboo/ontology/domain/care-gap-management/1.0.0"/>
+        <owl:imports rdf:resource="http://purl.org/hboo/ontology/core"/>
+        <rdfs:label>Healthcare Business Operations Ontology - Care Gap Management</rdfs:label>
+    </owl:Ontology>
+
+    <!-- Care Gap Specific Classes -->
+    <owl:Class rdf:about="hboo:CareGapCampaign">
+        <rdfs:label>care gap campaign</rdfs:label>
+        <rdfs:subClassOf rdf:resource="hboo:Campaign"/>
+    </owl:Class>
+
+    <owl:Class rdf:about="hboo:CareGap">
+        <rdfs:label>care gap</rdfs:label>
+        <rdfs:subClassOf rdf:resource="hboo:Outcome"/>
+        <rdfs:comment>Missing or overdue care for a patient</rdfs:comment>
+    </owl:Class>
+
+    <owl:Class rdf:about="hboo:HEDISMeasure">
+        <rdfs:label>HEDIS measure</rdfs:label>
+        <rdfs:subClassOf rdf:resource="hboo:Measure"/>
+    </owl:Class>
+
+    <owl:Class rdf:about="hboo:STARE Measure">
+        <rdfs:label>STAR measure</rdfs:label>
+        <rdfs:subClassOf rdf:resource="hboo:Measure"/>
+    </owl:Class>
+
+    <owl:Class rdf:about="hboo:OutreachTask">
+        <rdfs:label>outreach task</rdfs:label>
+        <rdfs:subClassOf rdf:resource="hboo:Task"/>
+    </owl:Class>
+
+    <owl:Class rdf:about="hboo:PhoneOutreach">
+        <rdfs:label>phone outreach</rdfs:label>
+        <rdfs:subClassOf rdf:resource="hboo:OutreachTask"/>
+    </owl:Class>
+
+    <owl:Class rdf:about="hboo:MailerOutreach">
+        <rdfs:label>mailer outreach</rdfs:label>
+        <rdfs:subClassOf rdf:resource="hboo:OutreachTask"/>
+    </owl:Class>
+
+    <owl:Class rdf:about="hboo:SMSOutreach">
+        <rdfs:label>SMS outreach</rdfs:label>
+        <rdfs:subClassOf rdf:resource="hboo:OutreachTask"/>
+    </owl:Class>
+
+    <owl:Class rdf:about="hboo:PortalOutreach">
+        <rdfs:label>portal outreach</rdfs:label>
+        <rdfs:subClassOf rdf:resource="hboo:OutreachTask"/>
+    </owl:Class>
+
+    <!-- Gap Types -->
+    <owl:Class rdf:about="hboo:MissingScreening">
+        <rdfs:label>missing screening</rdfs:label>
+        <rdfs:subClassOf rdf:resource="hboo:CareGap"/>
+    </owl:Class>
+
+    <owl:Class rdf:about="hboo:MissingLab">
+        <rdfs:label>missing lab</rdfs:label>
+        <rdfs:subClassOf rdf:resource="hboo:CareGap"/>
+    </owl:Class>
+
+    <owl:Class rdf:about="hboo:MissingFollowUp">
+        <rdfs:label>missing follow-up</rdfs:label>
+        <rdfs:subClassOf rdf:resource="hboo:CareGap"/>
+    </owl:Class>
+
+    <owl:Class rdf:about="hboo:MissingImmunization">
+        <rdfs:label>missing immunization</rdfs:label>
+        <rdfs:subClassOf rdf:resource="hboo:CareGap"/>
+    </owl:Class>
+
+    <owl:Class rdf:about="hboo:UncontrolledCondition">
+        <rdfs:label>uncontrolled condition</rdfs:label>
+        <rdfs:subClassOf rdf:resource="hboo:CareGap"/>
+    </owl:Class>
+
+    <!-- Specific HEDIS Measures -->
+    <owl:NamedIndividual rdf:about="hboo:CDC_HbA1c">
+        <rdf:type rdf:resource="hboo:HEDISMeasure"/>
+        <rdfs:label>CDC-HbA1c</rdfs:label>
+        <hboo:measureCode>CDC</hboo:measureCode>
+        <hboo:measureComponent>HbA1c</hboo:measureComponent>
+        <hboo:lookbackPeriod>P6M</hboo:lookbackPeriod>
+        <hboo:ageRange>18-75</hboo:ageRange>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="hboo:AWV">
+        <rdf:type rdf:resource="hboo:HEDISMeasure"/>
+        <rdfs:label>Annual Wellness Visit</rdfs:label>
+        <hboo:measureCode>AWV</hboo:measureCode>
+        <hboo:lookbackPeriod>P12M</hboo:lookbackPeriod>
+        <hboo:ageRange>65+</hboo:ageRange>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="hboo:CDC_BP">
+        <rdf:type rdf:resource="hboo:HEDISMeasure"/>
+        <rdfs:label>CDC-Blood Pressure</rdfs:label>
+        <hboo:measureCode>CDC</hboo:measureCode>
+        <hboo:measureComponent>BP</hboo:measureComponent>
+        <hboo:lookbackPeriod>P6M</hboo:lookbackPeriod>
+        <hboo:ageRange>18-75</hboo:ageRange>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="hboo:COL">
+        <rdf:type rdf:resource="hboo:HEDISMeasure"/>
+        <rdfs:label>Colorectal Cancer Screening</rdfs:label>
+        <hboo:measureCode>COL</hboo:measureCode>
+        <hboo:lookbackPeriod>P10Y</hboo:lookbackPeriod>
+        <hboo:ageRange>50-75</hboo:ageRange>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="hboo:BCS">
+        <rdf:type rdf:resource="hboo:HEDISMeasure"/>
+        <rdfs:label>Breast Cancer Screening</rdfs:label>
+        <hboo:measureCode>BCS</hboo:measureCode>
+        <hboo:lookbackPeriod>P2Y</hboo:lookbackPeriod>
+        <hboo:ageRange>50-74</hboo:ageRange>
+    </owl:NamedIndividual>
+
+    <!-- Capabilities -->
+    <owl:NamedIndividual rdf:about="hboo:CanMakeClinicalCalls">
+        <rdf:type rdf:resource="hboo:Capability"/>
+        <rdfs:label>can make clinical calls</rdfs:label>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="hboo:CanSendSMS">
+        <rdf:type rdf:resource="hboo:Capability"/>
+        <rdfs:label>can send SMS</rdfs:label>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="hboo:CanSendMailers">
+        <rdf:type rdf:resource="hboo:Capability"/>
+        <rdfs:label>can send mailers</rdfs:label>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdbout="hboo:CanAccessPortal">
+        <rdf:type rdf:resource="hboo:Capability"/>
+        <rdfs:label>can access portal</rdfs:label>
+    </owl:NamedIndividual>
+
+    <!-- Object Properties -->
+    <owl:ObjectProperty rdf:about="hboo:hasCareGap">
+        <rdfs:label>has care gap</rdfs:label>
+        <rdfs:domain rdf:resource="hboo:Patient"/>
+        <rdfs:range rdf:resource="hboo:CareGap"/>
+    </owl:ObjectProperty>
+
+    <owl:ObjectProperty rdf:about="hboo:forMeasure">
+        <rdfs:label>for measure</rdfs:label>
+        <rdfs:domain rdf:resource="hboo:CareGapCampaign"/>
+        <rdfs:range rdf:resource="hboo:Measure"/>
+    </owl:ObjectProperty>
+
+    <owl:ObjectProperty rdf:about="hboo:closesGap">
+        <rdfs:label>closes gap</rdfs:label>
+        <rdfs:domain rdf:resource="hboo:Task"/>
+        <rdfs:range rdf:resource="hboo:CareGap"/>
+    </owl:ObjectProperty>
+
+    <owl:ObjectProperty rdf:about="hboo:hasExclusionCriteria">
+        <rdfs:label>has exclusion criteria</rdfs:label>
+        <rdfs:domain rdf:resource="hboo:HEDISMeasure"/>
+    </owl:ObjectProperty>
+
+    <owl:ObjectProperty rdf:about="hboo:hasNumeratorCriteria">
+        <rdfs:label>has numerator criteria</rdfs:label>
+        <rdfs:domain rdf:resource="hboo:HEDISMeasure"/>
+    </owl:ObjectProperty>
+
+    <owl:ObjectProperty rdf:about="hboo:hasDenominatorCriteria">
+        <rdfs:label>has denominator criteria</rdfs:label>
+        <rdfs:domain rdf:resource="hboo:HEDISMeasure"/>
+    </owl:ObjectProperty>
+
+    <!-- Data Properties -->
+    <owl:DatatypeProperty rdf:about="hboo:measureCode">
+        <rdfs:label>measure code</rdfs:label>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+
+    <owl:DatatypeProperty rdf:about="hboo:measureComponent">
+        <rdfs:label>measure component</rdfs:label>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+
+    <owl:DatatypeProperty rdf:about="hboo:lookbackPeriod">
+        <rdfs:label>lookback period</rdfs:label>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+
+    <owl:DatatypeProperty rdf:about="hboo:ageRange">
+        <rdfs:label>age range</rdfs:label>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+
+    <owl:DatatypeProperty rdf:about="hboo:gapOpenedDate">
+        <rdfs:label>gap opened date</rdfs:label>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#date"/>
+    </owl:DatatypeProperty>
+
+    <owl:DatatypeProperty rdf:about="hboo:gapAge">
+        <rdfs:label>gap age</rdfs:label>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+
+    <owl:DatatypeProperty rdf:about="hboo:outreachAttemptCount">
+        <rdfs:label>outreach attempt count</rdfs:label>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    </owl:DatatypeProperty>
+
+</rdf:RDF>

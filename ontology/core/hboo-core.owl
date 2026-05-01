@@ -1,0 +1,282 @@
+<?xml version="1.0"?>
+<rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+         xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+         xmlns:owl="http://www.w3.org/2002/07/owl#"
+         xmlns:hboo="http://purl.org/hboo/ontology/"
+         xml:base="http://purl.org/hboo/ontology/core">
+
+    <owl:Ontology rdf:about="http://purl.org/hboo/ontology/core">
+        <owl:versionIRI rdf:resource="http://purl.org/hboo/ontology/core/1.0.0"/>
+        <rdfs:label>Healthcare Business Operations Ontology - Core</rdfs:label>
+        <rdfs:comment>Core concepts for healthcare business operations: processes, campaigns, tasks, measures, agents</rdfs:comment>
+    </owl:Ontology>
+
+    <!-- Upper Level -->
+    <owl:Class rdf:about="hboo:Process">
+        <rdfs:label>process</rdfs:label>
+        <rdfs:comment>Something that unfolds over time</rdfs:comment>
+    </owl:Class>
+
+    <owl:Class rdf:about="hboo:Continuant">
+        <rdfs:label>continuant</rdfs:label>
+        <rdfs:comment>Something that persists through time</rdfs:comment>
+    </owl:Class>
+
+    <owl:Class rdf:about="hboo:Agent">
+        <rdfs:label>agent</rdfs:label>
+        <rdfs:subClassOf rdf:resource="hboo:Continuant"/>
+        <rdfs:comment>Entity capable of acting</rdfs:comment>
+    </owl:Class>
+
+    <owl:Class rdf:about="hboo:Goal">
+        <rdfs:label>goal</rdfs:label>
+        <rdfs:subClassOf rdf:resource="hboo:Continuant"/>
+        <rdfs:comment>Desired state or outcome</rdfs:comment>
+    </owl:Class>
+
+    <owl:Class rdf:about="hboo:Constraint">
+        <rdfs:label>constraint</rdfs:label>
+        <rdfs:subClassOf rdf:resource="hboo:Continuant"/>
+        <rdfs:comment>Limitation on a process</rdfs:comment>
+    </owl:Class>
+
+    <!-- Core Entities -->
+    <owl:Class rdf:about="hboo:Patient">
+        <rdfs:label>patient</rdfs:label>
+        <rdfs:subClassOf rdf:resource="hboo:Continuant"/>
+    </owl:Class>
+
+    <owl:Class rdf:about="hboo:Provider">
+        <rdfs:label>provider</rdfs:label>
+        <rdfs:subClassOf rdf:resource="hboo:Agent"/>
+    </owl:Class>
+
+    <owl:Class rdf:about="hboo:Organization">
+        <rdfs:label>organization</rdfs:label>
+        <rdfs:subClassOf rdf:resource="hboo:Agent"/>
+    </owl:Class>
+
+    <owl:Class rdf:about="hboo:Payer">
+        <rdfs:label>payer</rdfs:label>
+        <rdfs:subClassOf rdf:resource="hboo:Organization"/>
+    </owl:Class>
+
+    <owl:Class rdf:about="hboo:Measure">
+        <rdfs:label>measure</rdfs:label>
+        <rdfs:subClassOf rdf:resource="hboo:Continuant"/>
+        <rdfs:comment>A quality or financial metric with defined calculation logic</rdfs:comment>
+    </owl:Class>
+
+    <!-- Process Foundation -->
+    <owl:Class rdf:about="hboo:CampaignTemplate">
+        <rdfs:label>campaign template</rdfs:label>
+        <rdfs:subClassOf rdf:resource="hboo:Process"/>
+        <rdfs:comment>Blueprint for a multi-step business effort</rdfs:comment>
+    </owl:Class>
+
+    <owl:Class rdf:about="hboo:Campaign">
+        <rdfs:label>campaign</rdfs:label>
+        <rdfs:subClassOf rdf:resource="hboo:Process"/>
+        <rdfs:comment>Running instance of a campaign template</rdfs:comment>
+    </owl:Class>
+
+    <owl:Class rdf:about="hboo:TaskTemplate">
+        <rdfs:label>task template</rdfs:label>
+        <rdfs:subClassOf rdf:resource="hboo:Process"/>
+        <rdfs:comment>Blueprint for a unit of work</rdfs:comment>
+    </owl:Class>
+
+    <owl:Class rdf:about="hboo:Task">
+        <rdfs:label>task</rdfs:label>
+        <rdfs:subClassOf rdf:resource="hboo:Process"/>
+        <rdfs:comment>Instance of work to be done</rdfs:comment>
+    </owl:Class>
+
+    <owl:Class rdf:about="hboo:Trigger">
+        <rdfs:label>trigger</rdfs:label>
+        <rdfs:subClassOf rdf:resource="hboo:Continuant"/>
+        <rdfs:comment>Event that initiates a process</rdfs:comment>
+    </owl:Class>
+
+    <owl:Class rdf:about="hboo:SLA">
+        <rdfs:label>SLA</rdfs:label>
+        <rdfs:subClassOf rdf:resource="hboo:Constraint"/>
+        <rdfs:comment>Service level agreement — time constraint</rdfs:comment>
+    </owl:Class>
+
+    <owl:Class rdf:about="hboo:Outcome">
+        <rdfs:label>outcome</rdfs:label>
+        <rdfs:subClassOf rdf:resource="hboo:Continuant"/>
+        <rdfs:comment>Measurable result of a process</rdfs:comment>
+    </owl:Class>
+
+    <owl:Class rdf:about="hboo:Resource">
+        <rdfs:label>resource</rdfs:label>
+        <rdfs:subClassOf rdf:resource="hboo:Continuant"/>
+        <rdfs:comment>Required asset for task completion</rdfs:comment>
+    </owl:Class>
+
+    <!-- Agent Layer -->
+    <owl:Class rdf:about="hboo:AIAgent">
+        <rdfs:label>AI agent</rdfs:label>
+        <rdfs:subClassOf rdf:resource="hboo:Agent"/>
+    </owl:Class>
+
+    <owl:Class rdf:about="hboo:Capability">
+        <rdfs:label>capability</rdfs:label>
+        <rdfs:subClassOf rdf:resource="hboo:Continuant"/>
+        <rdfs:comment>What an agent can do</rdfs:comment>
+    </owl:Class>
+
+    <owl:Class rdf:about="hboo:AgentTeam">
+        <rdfs:label>agent team</rdfs:label>
+        <rdfs:subClassOf rdf:resource="hboo:Agent"/>
+    </owl:Class>
+
+    <!-- Status Values -->
+    <owl:NamedIndividual rdf:about="hboo:StatusActive">
+        <rdf:type rdf:resource="hboo:Status"/>
+        <rdfs:label>active</rdfs:label>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="hboo:StatusPending">
+        <rdf:type rdf:resource="hboo:Status"/>
+        <rdfs:label>pending</rdfs:label>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="hboo:StatusCompleted">
+        <rdf:type rdf:resource="hboo:Status"/>
+        <rdfs:label>completed</rdfs:label>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="hboo:StatusFailed">
+        <rdf:type rdf:resource="hboo:Status"/>
+        <rdfs:label>failed</rdfs:label>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="hboo:StatusEscalated">
+        <rdf:type rdf:resource="hboo:Status"/>
+        <rdfs:label>escalated</rdfs:label>
+    </owl:NamedIndividual>
+
+    <owl:Class rdf:about="hboo:Status">
+        <rdfs:label>status</rdfs:label>
+    </owl:Class>
+
+    <!-- Object Properties -->
+    <owl:ObjectProperty rdf:about="hboo:hasTemplate">
+        <rdfs:label>has template</rdfs:label>
+        <rdfs:domain rdf:resource="hboo:Campaign"/>
+        <rdfs:range rdf:resource="hboo:CampaignTemplate"/>
+    </owl:ObjectProperty>
+
+    <owl:ObjectProperty rdf:about="hboo:hasTask">
+        <rdfs:label>has task</rdfs:label>
+        <rdfs:domain rdf:resource="hboo:Campaign"/>
+        <rdfs:range rdf:resource="hboo:Task"/>
+    </owl:ObjectProperty>
+
+    <owl:ObjectProperty rdf:about="hboo:hasTaskTemplate">
+        <rdfs:label>has task template</rdfs:label>
+        <rdfs:domain rdf:resource="hboo:CampaignTemplate"/>
+        <rdfs:range rdf:resource="hboo:TaskTemplate"/>
+    </owl:ObjectProperty>
+
+    <owl:ObjectProperty rdf:about="hboo:assignedTo">
+        <rdfs:label>assigned to</rdfs:label>
+        <rdfs:domain rdf:resource="hboo:Task"/>
+        <rdfs:range rdf:resource="hboo:Agent"/>
+    </owl:ObjectProperty>
+
+    <owl:ObjectProperty rdf:about="hboo:hasTrigger">
+        <rdfs:label>has trigger</rdfs:label>
+        <rdfs:domain rdf:resource="hboo:CampaignTemplate"/>
+        <rdfs:range rdf:resource="hboo:Trigger"/>
+    </owl:ObjectProperty>
+
+    <owl:ObjectProperty rdf:about="hboo:hasSLA">
+        <rdfs:label>has SLA</rdfs:label>
+        <rdfs:domain rdf:resource="hboo:TaskTemplate"/>
+        <rdfs:range rdf:resource="hboo:SLA"/>
+    </owl:ObjectProperty>
+
+    <owl:ObjectProperty rdf:about="hboo:hasGoal">
+        <rdfs:label>has goal</rdfs:label>
+        <rdfs:domain rdf:resource="hboo:CampaignTemplate"/>
+        <rdfs:range rdf:resource="hboo:Goal"/>
+    </owl:ObjectProperty>
+
+    <owl:ObjectProperty rdf:about="hboo:forPatient">
+        <rdfs:label>for patient</rdfs:label>
+        <rdfs:domain rdf:resource="hboo:Task"/>
+        <rdfs:range rdf:resource="hboo:Patient"/>
+    </owl:ObjectProperty>
+
+    <owl:ObjectProperty rdf:about="hboo:hasMeasure">
+        <rdfs:label>has measure</rdfs:label>
+        <rdfs:domain rdf:resource="hboo:CampaignTemplate"/>
+        <rdfs:range rdf:resource="hboo:Measure"/>
+    </owl:ObjectProperty>
+
+    <owl:ObjectProperty rdf:about="hboo:hasCapability">
+        <rdfs:label>has capability</rdfs:label>
+        <rdfs:domain rdf:resource="hboo:AIAgent"/>
+        <rdfs:range rdf:resource="hboo:Capability"/>
+    </owl:ObjectProperty>
+
+    <owl:ObjectProperty rdf:about="hboo:requiresCapability">
+        <rdfs:label>requires capability</rdfs:label>
+        <rdfs:domain rdf:resource="hboo:TaskTemplate"/>
+        <rdfs:range rdf:resource="hboo:Capability"/>
+    </owl:ObjectProperty>
+
+    <owl:ObjectProperty rdf:about="hboo:hasStatus">
+        <rdfs:label>has status</rdfs:label>
+        <rdfs:domain rdf:resource="hboo:Task"/>
+        <rdfs:range rdf:resource="hboo:Status"/>
+    </owl:ObjectProperty>
+
+    <owl:ObjectProperty rdf:about="hboo:hasSuccessorTask">
+        <rdfs:label>has successor task</rdfs:label>
+        <rdfs:domain rdf:resource="hboo:Task"/>
+        <rdfs:range rdf:resource="hboo:Task"/>
+    </owl:ObjectProperty>
+
+    <owl:ObjectProperty rdf:about="hboo:belongsToPayer">
+        <rdfs:label>belongs to payer</rdfs:label>
+        <rdfs:domain rdf:resource="hboo:Patient"/>
+        <rdfs:range rdf:resource="hboo:Payer"/>
+    </owl:ObjectProperty>
+
+    <!-- Data Properties -->
+    <owl:DatatypeProperty rdf:about="hboo:hasName">
+        <rdfs:label>has name</rdfs:label>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+
+    <owl:DatatypeProperty rdf:about="hboo:hasIdentifier">
+        <rdfs:label>has identifier</rdfs:label>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+
+    <owl:DatatypeProperty rdf:about="hboo:startDate">
+        <rdfs:label>start date</rdfs:label>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#date"/>
+    </owl:DatatypeProperty>
+
+    <owl:DatatypeProperty rdf:about="hboo:endDate">
+        <rdfs:label>end date</rdfs:label>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#date"/>
+    </owl:DatatypeProperty>
+
+    <owl:DatatypeProperty rdf:about="hboo:slaDuration">
+        <rdfs:label>SLA duration</rdfs:label>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+
+    <owl:DatatypeProperty rdf:about="hboo:thresholdValue">
+        <rdfs:label>threshold value</rdfs:label>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+
+</rdf:RDF>

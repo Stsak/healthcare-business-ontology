@@ -1,0 +1,133 @@
+<?xml version="1.0"?>
+<rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+         xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+         xmlns:owl="http://www.w3.org/2002/07/owl#"
+         xmlns:hboo="http://purl.org/hboo/ontology/"
+         xml:base="http://purl.org/hboo/ontology/domain/vbc-operations">
+
+    <owl:Ontology rdf:about="http://purl.org/hboo/ontology/domain/vbc-operations">
+        <owl:versionIRI rdf:resource="http://purl.org/hboo/ontology/domain/vbc-operations/1.0.0"/>
+        <owl:imports rdf:resource="http://purl.org/hboo/ontology/core"/>
+        <rdfs:label>Healthcare Business Operations Ontology - Value-Based Care</rdfs:label>
+    </owl:Ontology>
+
+    <!-- VBC Classes -->
+    <owl:Class rdf:about="hboo:VBCContract">
+        <rdfs:label>VBC contract</rdfs:label>
+        <rdfs:subClassOf rdf:resource="hboo:Continuant"/>
+        <rdfs:comment>Value-based care contract between provider and payer</rdfs:comment>
+    </owl:Class>
+
+    <owl:Class rdf:about="hboo:ACO">
+        <rdfs:label>Accountable Care Organization</rdfs:label>
+        <rdfs:subClassOf rdf:resource="hboo:Organization"/>
+    </owl:Class>
+
+    <owl:Class rdf:about="hboo:AttributionModel">
+        <rdfs:label>attribution model</rdfs:label>
+        <rdfs:subClassOf rdf:resource="hboo:Continuant"/>
+    </owl:Class>
+
+    <owl:Class rdf:about="hboo:Benchmark">
+        <rdfs:label>benchmark</rdfs:label>
+        <rdfs:subClassOf rdf:resource="hboo:Continuant"/>
+        <rdfs:comment>Target cost or quality threshold</rdfs:comment>
+    </owl:Class>
+
+    <owl:Class rdf:about="hboo:SharedSavings">
+        <rdfs:label>shared savings</rdfs:label>
+        <rdfs:subClassOf rdf:resource="hboo:Outcome"/>
+    </owl:Class>
+
+    <owl:Class rdf:about="hboo:PerformanceScore">
+        <rdfs:label>performance score</rdfs:label>
+        <rdfs:subClassOf rdf:resource="hboo:Outcome"/>
+    </owl:Class>
+
+    <owl:Class rdf:about="hboo:MarginAnalysis">
+        <rdfs:label>margin analysis</rdfs:label>
+        <rdfs:subClassOf rdf:resource="hboo:Task"/>
+        <rdfs:comment>Analyze patient-level or panel-level profitability</rdfs:comment>
+    </owl:Class>
+
+    <!-- Attribution Models -->
+    <owl:NamedIndividual rdf:about="hboo:ProspectiveAttribution">
+        <rdf:type rdf:resource="hboo:AttributionModel"/>
+        <rdfs:label>prospective attribution</rdfs:label>
+        <hboo:attributionLogic>Assigned based on primary care relationship at start of year</hboo:attributionLogic>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="hboo:RetrospectiveAttribution">
+        <rdf:type rdf:resource="hboo:AttributionModel"/>
+        <rdfs:label>retrospective attribution</rdfs:label>
+        <hboo:attributionLogic>Assigned based on plurality of visits in prior year</hboo:attributionLogic>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="hboo:HybridAttribution">
+        <rdf:type rdf:resource="hboo:AttributionModel"/>
+        <rdfs:label>hybrid attribution</rdfs:label>
+        <hboo:attributionLogic>Prospective base with retrospective reconciliation</hboo:attributionLogic>
+    </owl:NamedIndividual>
+
+    <!-- Data Properties -->
+    <owl:DatatypeProperty rdf:about="hboo:contractStartDate">
+        <rdfs:label>contract start date</rdfs:label>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#date"/>
+    </owl:DatatypeProperty>
+
+    <owl:DatatypeProperty rdf:about="hboo:contractEndDate">
+        <rdfs:label>contract end date</rdfs:label>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#date"/>
+    </owl:DatatypeProperty>
+
+    <owl:DatatypeProperty rdf:about="hboo:benchmarkAmount">
+        <rdfs:label>benchmark amount</rdfs:label>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#float"/>
+    </owl:DatatypeProperty>
+
+    <owl:DatatypeProperty rdf:about="hboo:actualSpend">
+        <rdfs:label>actual spend</rdfs:label>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#float"/>
+    </owl:DatatypeProperty>
+
+    <owl:DatatypeProperty rdf:about="hboo:savingsRate">
+        <rdfs:label>savings rate</rdfs:label>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#float"/>
+    </owl:DatatypeProperty>
+
+    <owl:DatatypeProperty rdf:about="hboo:qualityScore">
+        <rdfs:label>quality score</rdfs:label>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#float"/>
+    </owl:DatatypeProperty>
+
+    <owl:DatatypeProperty rdf:about="hboo:attributionLogic">
+        <rdfs:label>attribution logic</rdfs:label>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+
+    <!-- Object Properties -->
+    <owl:ObjectProperty rdf:about="hboo:hasContract">
+        <rdfs:label>has contract</rdfs:label>
+        <rdfs:domain rdf:resource="hboo:Organization"/>
+        <rdfs:range rdf:resource="hboo:VBCContract"/>
+    </owl:ObjectProperty>
+
+    <owl:ObjectProperty rdf:about="hboo:usesAttributionModel">
+        <rdfs:label>uses attribution model</rdfs:label>
+        <rdfs:domain rdf:resource="hboo:VBCContract"/>
+        <rdfs:range rdf:resource="hboo:AttributionModel"/>
+    </owl:ObjectProperty>
+
+    <owl:ObjectProperty rdf:about="hboo:hasBenchmark">
+        <rdfs:label>has benchmark</rdfs:label>
+        <rdfs:domain rdf:resource="hboo:VBCContract"/>
+        <rdfs:range rdf:resource="hboo:Benchmark"/>
+    </owl:ObjectProperty>
+
+    <owl:ObjectProperty rdf:about="hboo:attributedTo">
+        <rdfs:label>attributed to</rdfs:label>
+        <rdfs:domain rdf:resource="hboo:Patient"/>
+        <rdfs:range rdf:resource="hboo:Organization"/>
+    </owl:ObjectProperty>
+
+</rdf:RDF>
